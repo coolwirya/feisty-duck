@@ -1,0 +1,48 @@
+name: Release
+
+# Push a version tag to build and publish a release:
+#   git tag v1.0.0
+#   git push origin v1.0.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write         # create the release
+  id-token: write         # build attestation
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish (one self-contained exe, no .NET needed on the user's PC)
+        run: dotnet publish FeistyDuck.csproj -c Release -o out
+
+      - name: Zip and checksum
+        shell: pwsh
+        run: |
+          Copy-Item README.md, LICENSE out/
+          Compress-Archive -Path out/FeistyDuck.exe, out/appsettings.json, out/README.md, out/LICENSE `
+                           -DestinationPath FeistyDuck-win-x64.zip
+          (Get-FileHash FeistyDuck-win-x64.zip -Algorithm SHA256).Hash.ToLower() + "  FeistyDuck-win-x64.zip" |
+            Out-File -Encoding ascii FeistyDuck-win-x64.zip.sha256
+
+      - name: Build attestation (proves the zip was built from this commit)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: FeistyDuck-win-x64.zip
+
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            FeistyDuck-win-x64.zip
+            FeistyDuck-win-x64.zip.sha256
+          generate_release_notes: true

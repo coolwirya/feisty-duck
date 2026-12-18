@@ -20,6 +20,19 @@
 
 ![Feisty Duck on an empty Windows desktop, pointing and saying "I'm watching you."](docs/images/hero.png)
 
+## 🚀 Quick install (no .NET needed)
+
+1. **[Download FeistyDuck-win-x64.zip](https://github.com/coolwirya/feisty-duck/releases/latest/download/FeistyDuck-win-x64.zip)**
+2. Unzip it anywhere (for example `C:\Apps\FeistyDuck`) and run **FeistyDuck.exe**.
+3. Register your face when it asks. Done. 🦆
+
+> Windows may show **"Windows protected your PC"** because the app isn't code-signed: click **More info → Run anyway**.
+> I never upload an exe by hand. GitHub Actions builds every release from this source code, and each one comes with a
+> SHA-256 checksum and a build attestation you can check yourself:
+> `gh attestation verify FeistyDuck-win-x64.zip --repo coolwirya/feisty-duck`
+
+Prefer to build it yourself? See [Getting started](#getting-started).
+
 ### 👋 Hi, I'm Ismail
 
 I made Feisty Duck because I got tired of feeling eyes on my screen. You know the feeling: someone behind you, "just
@@ -39,6 +52,7 @@ character, a new gesture, a better gaze model), I'd love to see it.
 
 ## Contents
 
+- [Quick install (no .NET needed)](#-quick-install-no-net-needed)
 - [What it does](#what-it-does)
 - [Features in detail](#features-in-detail)
 - [Make your own character (with ChatGPT or Claude)](#make-your-own-character-with-chatgpt-or-claude)
@@ -500,12 +514,20 @@ All three models are **embedded in the exe**. The YuNet model was re-saved with 
 
 - Windows 10 (2004 / build 19041) or Windows 11, x64
 - A webcam that Windows can use
-- To **build** it: the [.NET 10 SDK](https://dotnet.microsoft.com/download). To **run** the published exe you need nothing else: it's self-contained.
+- To **build** it: the [.NET 10 SDK](https://dotnet.microsoft.com/download). To **run** the exe you need nothing else: it's self-contained.
+
+### Download
+
+Grab `FeistyDuck-win-x64.zip` from the [latest release](https://github.com/coolwirya/feisty-duck/releases/latest), unzip it and run `FeistyDuck.exe`. The zip holds the exe, `appsettings.json`, this README and the licence. The `.sha256` file next to it is the zip's checksum:
+
+```powershell
+(Get-FileHash FeistyDuck-win-x64.zip -Algorithm SHA256).Hash.ToLower()   # must match the .sha256 file
+```
 
 ### Build
 
 ```powershell
-git clone https://github.com/<you>/feisty-duck.git
+git clone https://github.com/coolwirya/feisty-duck.git
 cd feisty-duck
 dotnet publish FeistyDuck.csproj -c Release -o "C:\publish\duck"
 ```
