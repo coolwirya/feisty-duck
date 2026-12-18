@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- windows10.0.19041.0 gives us the built-in Windows camera + face detection APIs (no native deps) -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>FeistyDuck</AssemblyName>
+    <RootNamespace>FeistyDuck</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>Feisty Duck</Product>
+
+    <!-- Publish as ONE self-contained .exe (no .NET install needed on the target PC) -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <!-- Keep the memory footprint small for an always-running desktop pet -->
+    <GarbageCollectionAdaptationMode>1</GarbageCollectionAdaptationMode>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <!-- Editable settings file shipped next to the exe (not bundled inside it) -->
+  <ItemGroup>
+    <None Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <!-- Same file embedded, so the exe can recreate it (with comments) if it's deleted -->
+    <EmbeddedResource Include="appsettings.json" LogicalName="FeistyDuck.appsettings.default.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+  </ItemGroup>
+
+  <!-- tools/ (documentation image generator) and publish output are separate from the app -->
+  <ItemGroup>
+    <Compile Remove="tools/**;publish/**" />
+    <Page Remove="tools/**;publish/**" />
+    <None Remove="tools/**;publish/**" />
+    <EmbeddedResource Remove="tools/**;publish/**" />
+  </ItemGroup>
+
+  <!-- Face models (OpenCV Zoo) are embedded inside the exe -->
+  <ItemGroup>
+    <EmbeddedResource Include="Models\*.onnx" />
+  </ItemGroup>
+
+  <!-- ONNX Runtime ships .lib link files we don't need; keep the publish folder to just the exe -->
+  <Target Name="DropNativeLinkLibs" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.lib'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

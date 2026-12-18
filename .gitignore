@@ -1,0 +1,47 @@
+# ---- build output (never commit FeistyDuck.exe: releases are built by GitHub Actions)
+bin/
+obj/
+publish/
+out/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.sha256
+
+# ---- IDE / tools
+.vs/
+.vscode/
+.idea/
+.claude/
+*.user
+*.suo
+*.userprefs
+__pycache__/
+*.pyc
+
+# ---- Windows
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# ---- personal data (lives in %AppData% / %LocalAppData%, but never let a copy slip in)
+*.db
+*.db-wal
+*.db-shm
+*.csv
+*.log
+gatcha/
+.env
+*.pfx
+*.snk
+*.pem
+*.key
+
+# ---- intermediate frames from tools/DocShots (the GIF is committed)
+docs/images/gif-frames/
+
+# ---- markdown: README.md is the only published document.
+# Everything else (GoLive.md, deployment.md, notes, drafts...) stays local.
+*.md
+!/README.md

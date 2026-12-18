@@ -1,0 +1,176 @@
+<Window x:Class="FeistyDuck.CharacterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Feisty Duck — Make your own character"
+        Width="980" Height="640" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F5F7"
+        FontFamily="Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        AllowDrop="True">
+
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#E4E7EC" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+        <Style x:Key="Primary" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#2563EB" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="18,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.9" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Secondary" TargetType="Button">
+            <Setter Property="Foreground" Value="#344054" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="#D0D5DD" BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#2563EB" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource Secondary}">
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Padding" Value="11,5" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+        </Style>
+        <Style x:Key="StepNumber" TargetType="Border">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Background" Value="#EFF4FF" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="22">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360" />
+            <ColumnDefinition Width="18" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Preview -->
+        <Border Style="{StaticResource Card}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock x:Name="PreviewTitle" Text="Duck" FontSize="20" FontWeight="SemiBold" Foreground="#101828" />
+                    <TextBlock x:Name="PreviewSubtitle" Text="The original. Accept no substitutes." FontSize="12.5" Foreground="#667085" Margin="0,2,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock Text="Try it:" FontSize="12" Foreground="#667085" Margin="0,8,0,6" />
+                    <WrapPanel x:Name="TryButtons" />
+                    <TextBlock x:Name="WarningsText" FontSize="11.5" Foreground="#B54708" TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel>
+                <Grid>
+                    <Border x:Name="Bubble" HorizontalAlignment="Center" VerticalAlignment="Top" Background="White" BorderBrush="#2B2118"
+                            BorderThickness="2.5" CornerRadius="14" Padding="12,5" Margin="0,8,0,0" Visibility="Collapsed" Panel.ZIndex="2">
+                        <TextBlock x:Name="BubbleText" FontFamily="Comic Sans MS" FontWeight="Bold" FontSize="15" Foreground="#2B2118" TextWrapping="Wrap" MaxWidth="280" TextAlignment="Center" />
+                    </Border>
+                    <Viewbox Margin="0,40,0,0">
+                        <Canvas x:Name="PreviewHost" Width="380" Height="300" />
+                    </Viewbox>
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <!-- Steps -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Make your own character" FontSize="26" FontWeight="SemiBold" Foreground="#101828" />
+                <TextBlock FontSize="13.5" Foreground="#475467" TextWrapping="Wrap" Margin="0,4,0,16"
+                           Text="Turn the duck into anything with ChatGPT or Claude. Same gestures, same attitude, new look. No drawing skills needed (the AI has them)." />
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Border Style="{StaticResource StepNumber}"><TextBlock Text="1" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                            <StackPanel>
+                                <TextBlock Text="What should it be?" FontSize="15" FontWeight="SemiBold" Foreground="#101828" />
+                                <TextBlock Text="Be specific. Silly is encouraged." FontSize="12.5" Foreground="#667085" />
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBox x:Name="IdeaBox" Margin="0,12,0,10" FontSize="14" Padding="10,8" Text="a grumpy cat with sunglasses" />
+                        <WrapPanel x:Name="Chips" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="CopyButton" Style="{StaticResource Primary}" Click="OnCopy">📋  Copy for ChatGPT / Claude</Button>
+                            <TextBlock x:Name="CopiedText" VerticalAlignment="Center" Margin="14,0,0,0" FontSize="13" Foreground="#027A48" TextWrapping="Wrap" MaxWidth="260" />
+                        </StackPanel>
+                        <TextBlock FontSize="12" Foreground="#667085" Margin="0,10,0,0" TextWrapping="Wrap">
+                            Copies the instructions + the duck itself (as SVG). The AI first shows you an animated preview: ask for changes until you love it, then say "final". Paste it into a chat at
+                            <Hyperlink NavigateUri="https://chatgpt.com" RequestNavigate="OnLink">chatgpt.com</Hyperlink> or
+                            <Hyperlink NavigateUri="https://claude.ai" RequestNavigate="OnLink">claude.ai</Hyperlink>.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <DockPanel>
+                            <Border Style="{StaticResource StepNumber}"><TextBlock Text="2" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                            <StackPanel>
+                                <TextBlock Text="Bring back the AI's answer" FontSize="15" FontWeight="SemiBold" Foreground="#101828" />
+                                <TextBlock Text="When you've said &quot;final&quot;, click Copy on the AI's code block (or copy the whole reply, or download the .svg). I'll spot it on the clipboard by myself." FontSize="12.5" Foreground="#667085" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DockPanel>
+                        <WrapPanel Margin="0,12,0,0">
+                            <Button Style="{StaticResource Secondary}" Click="OnPaste">📥  Paste the answer</Button>
+                            <Button Style="{StaticResource Secondary}" Click="OnAddFile">📂  Pick an .svg file…</Button>
+                        </WrapPanel>
+                        <TextBlock FontSize="12" Foreground="#667085" Text="…or drop an .svg file on this window, or right onto the duck." />
+                        <TextBlock x:Name="FoundText" FontSize="13" Margin="0,8,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <DockPanel>
+                            <Border Style="{StaticResource StepNumber}"><TextBlock Text="3" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                            <StackPanel>
+                                <TextBlock Text="Make it the duck" FontSize="15" FontWeight="SemiBold" Foreground="#101828" />
+                                <TextBlock Text="Switch back any time: right-click the duck → Character." FontSize="12.5" Foreground="#667085" />
+                            </StackPanel>
+                        </DockPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button x:Name="UseButton" Style="{StaticResource Primary}" Click="OnUse" IsEnabled="False">✨  Use this character</Button>
+                            <Button x:Name="BackToDuckButton" Style="{StaticResource Secondary}" Margin="10,0,0,0" Click="OnBackToDuck">🦆  Back to the duck</Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

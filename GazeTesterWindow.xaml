@@ -1,0 +1,117 @@
+<Window x:Class="FeistyDuck.GazeTesterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Feisty Duck — Gaze Tester"
+        Width="1180" Height="760" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F5F7"
+        FontFamily="Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#E4E7EC" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+        <Style x:Key="Btn" TargetType="Button">
+            <Setter Property="Foreground" Value="#344054" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#D0D5DD" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Padding" Value="16,9" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="440" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: live camera + the duck's live verdict -->
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Live camera" FontSize="15" FontWeight="SemiBold" Foreground="#101828" />
+                <TextBlock Text="Dots are the 5 points the duck reads: eyes, nose, mouth corners." Foreground="#667085" FontSize="12.5" Margin="0,2,0,10" />
+                <Border CornerRadius="10" Background="#101828" Height="304" ClipToBounds="True">
+                    <Grid>
+                        <TextBlock x:Name="WaitingText" Text="Starting camera..." Foreground="#98A2B3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Viewbox Stretch="Uniform">
+                            <Grid x:Name="FrameGrid">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="MirrorTransform" ScaleX="-1" />
+                                </Grid.RenderTransform>
+                                <Image x:Name="Preview" />
+                                <Canvas x:Name="Overlay" />
+                            </Grid>
+                        </Viewbox>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="VerdictBadge" CornerRadius="10" Padding="14,10" Margin="0,14,0,0" Background="#F2F4F7">
+                    <StackPanel>
+                        <TextBlock Text="THE DUCK SAYS (live)" FontSize="11" FontWeight="SemiBold" Foreground="#667085" />
+                        <TextBlock x:Name="VerdictText" Text="no face" FontSize="22" FontWeight="Bold" Foreground="#344054" />
+                        <TextBlock x:Name="VerdictDetail" Text="" FontSize="12.5" Foreground="#475467" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="AgreementText" Margin="0,12,0,0" FontSize="13" Foreground="#344054" TextWrapping="Wrap"
+                           Text="Record some samples to see how often the duck agrees with you." />
+            </StackPanel>
+        </Border>
+
+        <!-- Right: recording + numbers -->
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="Gaze tester" FontSize="20" FontWeight="SemiBold" Foreground="#101828" />
+                    <TextBlock TextWrapping="Wrap" Foreground="#475467" FontSize="13" Margin="0,4,0,12"
+                               Text="Pick what you are doing and the tester records every frame with that label. Look at the screen, then look away (turn, tilt, phone, other monitor). Each measurement below is judged on its own: the best cut between your two labels and how accurate that cut alone would be. Keyboard: press K = looking, F = not looking, Space = pause. It keeps recording the last label you pressed." />
+                    <WrapPanel Margin="0,0,0,8">
+                        <Button x:Name="LookingButton" Style="{StaticResource Btn}" Click="OnLooking">● Looking  (K)</Button>
+                        <Button x:Name="NotLookingButton" Style="{StaticResource Btn}" Click="OnNotLooking">● Not looking  (F)</Button>
+                        <Button x:Name="PauseButton" Style="{StaticResource Btn}" Click="OnPause">❚❚ Pause  (Space)</Button>
+                    </WrapPanel>
+                    <TextBlock x:Name="CountsText" FontSize="13" Foreground="#344054" Margin="0,0,0,12" />
+                </StackPanel>
+
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                    <Button Style="{StaticResource Btn}" Click="OnClear">Clear samples</Button>
+                    <Button Style="{StaticResource Btn}" Click="OnUseReference"
+                            ToolTip="Takes where your eyes sit and how open they are in your 'looking' samples as your personal reference (saved)">Use my 'looking' as reference</Button>
+                    <Button Style="{StaticResource Btn}" Click="OnOpenFolder">Open data folder</Button>
+                    <TextBlock x:Name="FileText" VerticalAlignment="Center" Foreground="#667085" FontSize="11.5" TextWrapping="Wrap" />
+                </DockPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid x:Name="Table" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

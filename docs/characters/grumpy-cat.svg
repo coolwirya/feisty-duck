@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -10 320 290" width="640" height="580">
+  <!-- Example Feisty Duck character: made from the duck template by following the "Make your own" prompt. -->
+  <metadata id="feisty-character">
+    {
+      "name": "Grumpy Cat",
+      "author": "Feisty Duck example",
+      "colors": {
+        "skin": "#9AA5B1",
+        "rage": "#FF4A33",
+        "hand": "#9AA5B1",
+        "handOutline": "#3F4652",
+        "eyeWhite": "#E6F99A",
+        "eyeOutline": "#2B2118",
+        "pupil": "#14171C",
+        "brow": "#2F3540"
+      },
+      "lines": {
+        "greetFriend": ["Oh. It's {who}. Great.", "{who}. You may pet me. Once.", "Meow, {who}. That's all you get."],
+        "greetStranger": ["Who let YOU in?", "Hiss! A stranger!", "Do I know you? No. Good."],
+        "enough": ["{who}, that's enough. I'm napping.", "Stop staring, {who}. It's rude. I invented rude."],
+        "seriously": ["Seriously, {who}. I will knock your coffee off the desk."],
+        "lastWarning": ["LAST warning, {who}. Claws are out."],
+        "pissed": ["HISSSSS!!", "THAT'S IT, {who}! *hairball noises*"],
+        "letGo": ["Fine. I was going to sleep anyway.", "Whatever. I'm a cat. I don't care. (I care.)"],
+        "bye": ["Bye {who}. Close the door.", "Finally. Bye {who}."],
+        "guardOn": ["Human left. This keyboard is my bed now."],
+        "friendStare": ["I see you, {who}. I see everything.", "{who}. That's MY screen to sit on."],
+        "tooClose": ["BACK OFF! Whisker distance!", "Too close. I bite."],
+        "lockCancelled": ["Oh. You're back. I wasn't worried.", "Fine, I'll get off the keyboard."],
+        "Dragged": ["PUT ME DOWN! Not the fur!", "I did NOT ask to be picked up!", "Unhand me, human!"],
+        "Landed": ["I meant to land there.", "Mind the tail!", "Rude. I just groomed."],
+        "Poked": ["No touching the belly!", "Do I look like a toy?", "Paws off."],
+        "FootTap": ["Bored. Feed me.", "*tail flick*"],
+        "Yawn": ["*yaaawn* Nap number six."],
+        "WatchingYou": ["I'm watching you. Purr-manently."],
+        "FingerWag": ["Nope. Bad human.", "Don't even think about it."],
+        "FistShake": ["MRRROW!!", "You want the claws?!"],
+        "PutEmUp": ["Claws out! Come on!", "I know paw-fu."],
+        "TalkToTheWing": ["Talk to the paw.", "Not listening. Napping."],
+        "PuffUp": ["You lookin' at me?", "My fur is up. Be afraid."],
+        "Tantrum": ["HISS HISS HISS!", "THAT'S IT!!"],
+        "Smug": ["Yeah, keep walking.", "Hmph."]
+      },
+      "gestures": {
+        "WatchingYou": true, "FingerWag": true, "FistShake": true, "PutEmUp": true, "Beckon": false,
+        "TalkToTheWing": true, "PuffUp": true, "Tantrum": true
+      }
+    }
+  </metadata>
+
+  <g id="foot-left">
+    <path d="M 104,232 L 104,250" fill="none" stroke="#3F4652" stroke-width="15" stroke-linecap="round"/>
+    <path d="M 104,232 L 104,250" fill="none" stroke="#9AA5B1" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="104" cy="257" rx="20" ry="10" fill="#9AA5B1" stroke="#3F4652" stroke-width="3"/>
+    <path d="M 97,253 L 97,262 M 104,252 L 104,263 M 111,253 L 111,262" fill="none" stroke="#3F4652" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="foot-right">
+    <path d="M 156,232 L 156,250" fill="none" stroke="#3F4652" stroke-width="15" stroke-linecap="round"/>
+    <path d="M 156,232 L 156,250" fill="none" stroke="#9AA5B1" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="156" cy="257" rx="20" ry="10" fill="#9AA5B1" stroke="#3F4652" stroke-width="3"/>
+    <path d="M 149,253 L 149,262 M 156,252 L 156,263 M 163,253 L 163,262" fill="none" stroke="#3F4652" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g id="tail">
+    <path d="M 78,192 C 40,196 20,170 26,140 C 30,120 46,108 58,112" fill="none" stroke="#3F4652" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 78,192 C 40,196 20,170 26,140 C 30,120 46,108 58,112" fill="none" stroke="#9AA5B1" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 30,176 L 42,170 M 24,154 L 37,152 M 28,130 L 40,134" fill="none" stroke="#5B6573" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="body">
+    <ellipse cx="130" cy="190" rx="70" ry="56" fill="#9AA5B1" stroke="#3F4652" stroke-width="3.5"/>
+    <ellipse cx="130" cy="206" rx="46" ry="35" fill="#E5E7EB"/>
+    <path d="M 112,170 L 118,178 L 124,170 L 130,178 L 136,170 L 142,178 L 148,170" fill="none" stroke="#C8CDD3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 74,176 L 86,180 M 72,196 L 85,196 M 186,180 L 174,184 M 188,198 L 175,198" fill="none" stroke="#5B6573" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g id="head">
+    <!-- ears (behind the head) -->
+    <path d="M 80,70 L 84,14 L 124,46 Z" fill="#9AA5B1" stroke="#3F4652" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 180,70 L 176,14 L 136,46 Z" fill="#9AA5B1" stroke="#3F4652" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="130" cy="98" rx="58" ry="54" fill="#9AA5B1" stroke="#3F4652" stroke-width="3.5"/>
+    <!-- inner ears and forehead stripes -->
+    <path d="M 90,46 L 92,26 L 108,40 Z" fill="#F4A6B8"/>
+    <path d="M 170,46 L 168,26 L 152,40 Z" fill="#F4A6B8"/>
+    <path d="M 122,48 L 124,62 M 130,46 L 130,62 M 138,48 L 136,62" fill="none" stroke="#5B6573" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <ellipse id="eye-left" cx="109" cy="94" rx="16" ry="17" fill="#E6F99A" stroke="#2B2118" stroke-width="3"/>
+  <ellipse id="eye-right" cx="151" cy="94" rx="16" ry="17" fill="#E6F99A" stroke="#2B2118" stroke-width="3"/>
+
+  <g id="mouth">
+    <path d="M 114,128 C 116,152 144,152 146,128 Z" fill="#7F1D1D" stroke="#3F1010" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="130" cy="143" rx="9" ry="5" fill="#F472B6"/>
+  </g>
+
+  <g id="face">
+    <ellipse cx="119" cy="124" rx="13" ry="9.5" fill="#F3F4F6" stroke="#3F4652" stroke-width="2"/>
+    <ellipse cx="141" cy="124" rx="13" ry="9.5" fill="#F3F4F6" stroke="#3F4652" stroke-width="2"/>
+    <path d="M 123,112 L 137,112 L 130,120 Z" fill="#F472B6" stroke="#9D174D" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 130,120 L 130,125" fill="none" stroke="#3F4652" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 104,120 L 74,114 M 104,126 L 72,128 M 156,120 L 186,114 M 156,126 L 188,128" fill="none" stroke="#3F4652" stroke-width="2" stroke-linecap="round"/>
+    <!-- permanent grumpy frown -->
+    <path d="M 120,134 Q 130,129 140,134" fill="none" stroke="#3F4652" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <g id="arm-left" data-note="mirror of arm-right, for display only">
+    <path d="M 78,158 C 54,152 30,156 14,162 L 14,182 C 30,188 54,192 78,186 Z" fill="#9AA5B1" stroke="#3F4652" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 52,160 L 50,170 M 38,161 L 36,171" fill="none" stroke="#5B6573" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="8" cy="172" rx="12" ry="12" fill="#9AA5B1" stroke="#3F4652" stroke-width="3"/>
+  </g>
+  <g id="arm-right">
+    <path d="M 182,158 C 206,152 230,156 246,162 L 246,182 C 230,188 206,192 182,186 Z" fill="#9AA5B1" stroke="#3F4652" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M 208,160 L 210,170 M 222,161 L 224,171" fill="none" stroke="#5B6573" stroke-width="3.5" stroke-linecap="round"/>
+    <g id="wingtip-right">
+      <ellipse cx="252" cy="172" rx="12" ry="12" fill="#9AA5B1" stroke="#3F4652" stroke-width="3"/>
+      <path d="M 256,166 L 260,164 M 258,172 L 263,172 M 256,178 L 260,180" fill="none" stroke="#3F4652" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
